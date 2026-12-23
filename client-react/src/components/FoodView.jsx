@@ -1,32 +1,29 @@
 import { useState } from 'react'
 import { SmartImage } from './SmartImage'
 
-const FOOD_GOALS = [
-  'Semua',
-  'Sebelum Latihan',
-  'Setelah Latihan',
-  'Bakar Lemak',
-  'Tambah Massa Otot',
-]
+// Pilihan filter mengikuti nilai jenis konsumsi pada tabel nutrition_foods.
+const FOOD_GOALS = ['Semua', 'Pre-Workout', 'Post-Workout', 'Harian']
 
+// Komponen halaman Rekomendasi Makanan: menampilkan menu sehat dari database
 export function FoodView({ foodList }) {
   const [selectedGoal, setSelectedGoal] = useState('Semua')
   const [searchQuery, setSearchQuery] = useState('')
 
+  // Menyaring daftar makanan berdasarkan jenis konsumsi dan kata kunci pencarian
   const filteredFoods = foodList.filter((food) => {
     const matchGoal = selectedGoal === 'Semua' || food.goal === selectedGoal
     const q = searchQuery.trim().toLowerCase()
     const matchQuery =
       !q ||
-      food.name.toLowerCase().includes(q) ||
-      food.timing.toLowerCase().includes(q)
+      String(food.name || '').toLowerCase().includes(q) ||
+      String(food.timing || '').toLowerCase().includes(q)
     return matchGoal && matchQuery
   })
 
   return (
     <section aria-labelledby="food-page-title">
       <div className="toolbar-row">
-        <div className="filter-row" role="tablist" aria-label="Filter tujuan makanan">
+        <div className="filter-row" role="tablist" aria-label="Filter jenis makanan">
           {FOOD_GOALS.map((goal) => (
             <button
               key={goal}

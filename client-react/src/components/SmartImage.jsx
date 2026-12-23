@@ -1,11 +1,14 @@
 import { useState } from 'react'
 
+// Urutan format yang dicoba saat file gambar tidak memakai ekstensi .jpg.
 const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp']
 
+// Menghapus ekstensi file agar komponen bisa mencoba format .jpg, .jpeg, .png, dan .webp
 function getBaseName(fileName = '') {
   return fileName.replace(/\.(jpg|jpeg|png|webp)$/i, '')
 }
 
+// Komponen pemuat gambar dari folder public/images/ dengan fallback placeholder jika file belum ada
 export function SmartImage({
   folder,
   imageFile,
@@ -13,11 +16,13 @@ export function SmartImage({
   variant = 'equipment',
 }) {
   const baseName = getBaseName(imageFile)
+  // Menyimpan ekstensi yang sedang dicoba dan status jika semua file gagal dimuat.
   const [extIndex, setExtIndex] = useState(0)
   const [failedAll, setFailedAll] = useState(false)
 
   const src = baseName ? `/images/${folder}/${baseName}${EXTENSIONS[extIndex]}` : ''
 
+  // Fungsi fallback saat gambar gagal dimuat: coba ekstensi berikutnya atau tampilkan placeholder
   function handleImageError() {
     if (extIndex < EXTENSIONS.length - 1) {
       setExtIndex((prev) => prev + 1)

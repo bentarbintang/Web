@@ -1,35 +1,31 @@
 import { useState } from 'react'
-import { SPORTS_INFO } from '../data/sportData'
 
-const SPORT_CATEGORIES = [
-  'Semua',
-  'Kardio & Atletik',
-  'Kekuatan & Gym',
-  'Olahraga Tim',
-  'Raket',
-  'Bela Diri',
-  'Air & Outdoor',
-  'Fleksibilitas',
-]
+// Nilai filter harus sesuai dengan kolom tujuan pada data workout dari MySQL.
+const WORKOUT_GOALS = ['Semua', 'Bulking', 'Cutting', 'Endurance', 'Home Workout']
 
+// Komponen halaman utama: menampilkan hero banner, ringkasan angka, dan daftar program olahraga dari tabel workouts MySQL
 export function DashboardView({
   equipmentCount,
   foodCount,
+  workoutList = [],
   burnedToday,
+  apiStatus,
   onNavigate,
   onCalculateSport,
 }) {
-  const [selectedCategory, setSelectedCategory] = useState('Semua')
+  const [selectedGoal, setSelectedGoal] = useState('Semua')
   const [searchQuery, setSearchQuery] = useState('')
 
-  const filteredSports = SPORTS_INFO.filter((sport) => {
-    const matchCategory = selectedCategory === 'Semua' || sport.category === selectedCategory
+  // Menyaring daftar program latihan dari database berdasarkan tujuan dan kata kunci pencarian
+  const filteredWorkouts = workoutList.filter((workout) => {
+    const matchGoal = selectedGoal === 'Semua' || workout.goal === selectedGoal
     const q = searchQuery.trim().toLowerCase()
     const matchQuery =
       !q ||
-      sport.name.toLowerCase().includes(q) ||
-      sport.category.toLowerCase().includes(q)
-    return matchCategory && matchQuery
+      String(workout.name || '').toLowerCase().includes(q) ||
+      String(workout.muscles || '').toLowerCase().includes(q) ||
+      String(workout.goal || '').toLowerCase().includes(q)
+    return matchGoal && matchQuery
   })
 
   return (
@@ -52,10 +48,11 @@ export function DashboardView({
         </div>
       </section>
 
+      {/* Ringkasan mengikuti jumlah data DB dan log kalori yang tersimpan di aplikasi. */}
       <section className="stats-strip" aria-label="Ringkasan">
         <div className="stat-tile">
-          <span>Cabang Olahraga</span>
-          <strong>{SPORTS_INFO.length}</strong>
+          <span>Program Workout</span>
+          <strong>{workoutList.length}</strong>
         </div>
         <div className="stat-tile stat-tile-accent">
           <span>Alat Olahraga</span>
@@ -71,57 +68,67 @@ export function DashboardView({
         </div>
       </section>
 
-      <section className="overview-section" id="info-olahraga" aria-labelledby="sports-info-title">
+      <section className="overview-section" id="info-olahraga" aria-labelledby="workouts-title">
         <div className="section-heading">
-          <h2 id="sports-info-title">Informasi Olahraga</h2>
+          <h2 id="workouts-title">Program &amp; Informasi Olahraga</h2>
         </div>
 
-          <div className="toolbar-row">
-            <div className="filter-row" role="tablist" aria-label="Filter kategori olahraga">
-              {SPORT_CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedCategory === category}
-                  className={`filter-pill ${selectedCategory === category ? 'active' : ''}`}
-                  onClick={() => setSelectedCategory(category)}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-
-            <input
-              type="search"
-              className="search-input"
-              placeholder="Cari olahraga..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
+        <div className="toolbar-row">
+          <div className="filter-row" role="tablist" aria-label="Filter tujuan latihan">
+            {WORKOUT_GOALS.map((goal) => (
+              <button
+                key={goal}
+                type="button"
+                role="tab"
+                aria-selected={selectedGoal === goal}
+                className={`filter-pill ${selectedGoal === goal ? 'active' : ''}`}
+                onClick={() => setSelectedGoal(goal)}
+              >
+                {goal}
+              </button>
+            ))}
           </div>
 
+          <input
+            type="search"
+            className="search-input"
+            placeholder="Cari program latihan..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
+
+        {apiStatus === 'offline' ? (
+          <div className="empty-state panel">
+            Server API belum terhubung. Jalankan backend <code>expres-basic</code> untuk memuat
+            data dari database MySQL.
+          </div>
+        ) : filteredWorkouts.length > 0 ? (
           <div className="sports-grid">
-            {filteredSports.map((sport) => (
-              <article className="sport-card" key={sport.id}>
+            {filteredWorkouts.map((workout) => (
+              <article className="sport-card" key={workout.id}>
                 <div className="sport-card-top">
-                  <span className="category-badge">{sport.category}</span>
-                  <span className="calorie-badge">{sport.caloriesPer30Min}</span>
+                  <span className="category-badge">{workout.goal}</span>
+                  <span className="calorie-badge">{workout.calories} kkal</span>
                 </div>
-                <h3>{sport.name}</h3>
+                <h3>{workout.name}</h3>
                 <p className="sport-muscles">
-                  {sport.intensity} · {sport.duration}
+                  {workout.level} · {workout.durationMin} mnt · {workout.muscles}
                 </p>
+                {/* Membuka kalkulator dengan nama workout yang sedang dipilih. */}
                 <button
                   type="button"
                   className="inline-action-btn"
-                  onClick={() => onCalculateSport(sport.name)}
+                  onClick={() => onCalculateSport(workout.name)}
                 >
                   Hitung kalori →
                 </button>
               </article>
             ))}
           </div>
+        ) : (
+          <div className="empty-state panel">Program latihan tidak ditemukan.</div>
+        )}
       </section>
     </>
   )

@@ -1,26 +1,35 @@
 import { useState } from 'react'
-import { INTENSITY_MULTIPLIERS, resolveSportMet } from '../data/sportData'
+import {
+  CALORIE_REFERENCE_WEIGHT_KG,
+  INTENSITY_MULTIPLIERS,
+  resolveSportMet,
+} from '../data/sportData'
 
+// Komponen Kalkulator Bakar Kalori: menghitung kalori otomatis dari olahraga yang diketik user
 export function CalorieCalculatorView({
   initialSportName,
   burnLogs,
   onAddBurnLog,
   onDeleteBurnLog,
   onOpenFood,
+  workoutList = [],
 }) {
   const [sportInput, setSportInput] = useState(initialSportName || 'Jogging')
-  const [weightKg, setWeightKg] = useState(65)
+  const [weightKg, setWeightKg] = useState(CALORIE_REFERENCE_WEIGHT_KG)
   const [durationMin, setDurationMin] = useState(45)
   const [intensityId, setIntensityId] = useState('sedang')
 
-  const sportMet = resolveSportMet(sportInput)
+  // Prioritaskan workout DB; jika tidak cocok, resolver memakai kamus MET lokal.
+  const sportMet = resolveSportMet(sportInput, workoutList)
   const intensity =
     INTENSITY_MULTIPLIERS.find((item) => item.id === intensityId) || INTENSITY_MULTIPLIERS[1]
 
   const displaySportName = sportInput.trim() || 'Olahraga Umum'
+  // Batasi input agar perhitungan tetap berada dalam rentang yang didukung kalkulator.
   const safeWeight = Math.max(30, Math.min(200, Number(weightKg) || 60))
   const safeDuration = Math.max(5, Math.min(300, Number(durationMin) || 30))
 
+  // Menghitung kalori terbakar dengan rumus MET * berat(kg) * durasi(jam) * faktor intensitas
   const burnedCalories = Math.round(
     sportMet.met * safeWeight * (safeDuration / 60) * intensity.factor
   )
@@ -28,6 +37,7 @@ export function CalorieCalculatorView({
   const hydrationMl = Math.round(safeDuration * 10 + burnedCalories * 0.4)
   const totalLoggedToday = burnLogs.reduce((sum, item) => sum + item.calories, 0)
 
+  // Fungsi untuk mengirim/menyimpan hasil hitungan kalori saat ini ke daftar riwayat harian
   function handleSaveLog(event) {
     event.preventDefault()
     onAddBurnLog({
@@ -55,10 +65,17 @@ export function CalorieCalculatorView({
             <input
               id="sport-name-input"
               type="text"
-              placeholder="Tulis olahraga (cth: Futsal, Renang, Muay Thai, Yoga...)"
+              placeholder="Tulis olahraga"
               value={sportInput}
               onChange={(e) => setSportInput(e.target.value)}
+              list="workout-options"
             />
+            {/* Saran nama olahraga dari MySQL, tetapi input manual tetap diperbolehkan. */}
+            <datalist id="workout-options">
+              {workoutList.map((workout) => (
+                <option key={workout.id} value={workout.name} />
+              ))}
+            </datalist>
           </div>
 
           <div className="calc-field">

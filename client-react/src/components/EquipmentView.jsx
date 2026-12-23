@@ -1,19 +1,38 @@
 import { useState } from 'react'
 import { SmartImage } from './SmartImage'
 
-const EQUIPMENT_CATEGORIES = ['Semua', 'Kekuatan', 'Kardio', 'Fleksibilitas & Core']
+// ID kategori mengikuti nilai kategori yang dikirim oleh tabel equipment.
+const EQUIPMENT_CATEGORIES = [
+  { id: 'Semua', label: 'Semua' },
+  { id: 'strength', label: 'Strength' },
+  { id: 'cardio', label: 'Cardio' },
+  { id: 'home', label: 'Home' },
+]
 
+function formatRupiah(amount) {
+  // Menampilkan harga database dalam format mata uang Rupiah tanpa angka desimal.
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  }).format(amount)
+}
+
+// Komponen halaman Alat Olahraga: menampilkan katalog perlengkapan latihan dari database
 export function EquipmentView({ equipmentList }) {
   const [selectedCategory, setSelectedCategory] = useState('Semua')
   const [searchQuery, setSearchQuery] = useState('')
 
+  // Menyaring daftar alat olahraga berdasarkan kategori database dan pencarian nama/fungsi
   const filteredEquipment = equipmentList.filter((item) => {
-    const matchCategory = selectedCategory === 'Semua' || item.category === selectedCategory
+    const matchCategory =
+      selectedCategory === 'Semua' ||
+      String(item.category).toLowerCase() === selectedCategory.toLowerCase()
     const q = searchQuery.trim().toLowerCase()
     const matchQuery =
       !q ||
-      item.name.toLowerCase().includes(q) ||
-      item.muscles.toLowerCase().includes(q)
+      String(item.name || '').toLowerCase().includes(q) ||
+      String(item.description || '').toLowerCase().includes(q)
     return matchCategory && matchQuery
   })
 
@@ -23,14 +42,14 @@ export function EquipmentView({ equipmentList }) {
         <div className="filter-row" role="tablist" aria-label="Filter kategori alat">
           {EQUIPMENT_CATEGORIES.map((category) => (
             <button
-              key={category}
+              key={category.id}
               type="button"
               role="tab"
-              aria-selected={selectedCategory === category}
-              className={`filter-pill ${selectedCategory === category ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(category)}
+              aria-selected={selectedCategory === category.id}
+              className={`filter-pill ${selectedCategory === category.id ? 'active' : ''}`}
+              onClick={() => setSelectedCategory(category.id)}
             >
-              {category}
+              {category.label}
             </button>
           ))}
         </div>
@@ -44,6 +63,10 @@ export function EquipmentView({ equipmentList }) {
         />
       </div>
 
+      <p className="folder-note">
+        Folder gambar: <code>public/images/alat-olahraga/</code>
+      </p>
+
       <div className="catalog-grid">
         {filteredEquipment.map((item) => (
           <article className="catalog-card" key={item.id}>
@@ -56,10 +79,19 @@ export function EquipmentView({ equipmentList }) {
             <div className="catalog-body">
               <div className="sport-card-top">
                 <span className="category-badge">{item.category}</span>
-                <span className="level-badge">{item.level}</span>
+                {item.urgency && (
+                  <span className={item.urgency === 'Wajib' ? 'calorie-badge' : 'level-badge'}>
+                    {item.urgency}
+                  </span>
+                )}
               </div>
               <h3>{item.name}</h3>
-              <p className="sport-muscles">{item.muscles}</p>
+              <p className="sport-muscles">{item.description}</p>
+              {item.priceMin && item.priceMax && (
+                <p className="price-range">
+                  {formatRupiah(item.priceMin)} – {formatRupiah(item.priceMax)}
+                </p>
+              )}
             </div>
           </article>
         ))}
