@@ -1,485 +1,8 @@
-export const WEEKLY_WORKOUTS = [
-  {
-    day: 'SENIN',
-    title: 'Full body strength',
-    detail: '45 menit · Intensitas sedang · ±310 kkal',
-    activityId: 'angkat-beban',
-  },
-  {
-    day: 'RABU',
-    title: 'Cardio & endurance',
-    detail: '30 menit · Intensitas tinggi · ±340 kkal',
-    activityId: 'jogging',
-  },
-  {
-    day: 'JUMAT',
-    title: 'Core & mobility',
-    detail: '35 menit · Intensitas ringan · ±150 kkal',
-    activityId: 'yoga',
-  },
-  {
-    day: 'SABTU',
-    title: 'HIIT & skipping',
-    detail: '25 menit · Intensitas tinggi · ±290 kkal',
-    activityId: 'hiit',
-  },
-]
-
-export const SPORTS_INFO = [
-  // Kardio & Atletik
-  {
-    id: 'lari-jogging',
-    name: 'Lari & Jogging',
-    category: 'Kardio & Atletik',
-    intensity: 'Sedang – Tinggi',
-    duration: '30 – 45 menit',
-    caloriesPer30Min: '240 – 360 kkal',
-    activityId: 'jogging',
-  },
-  {
-    id: 'sprint',
-    name: 'Lari Cepat (Sprint)',
-    category: 'Kardio & Atletik',
-    intensity: 'Tinggi',
-    duration: '15 – 25 menit',
-    caloriesPer30Min: '330 – 450 kkal',
-    activityId: 'lari-cepat',
-  },
-  {
-    id: 'skipping',
-    name: 'Lompat Tali (Skipping)',
-    category: 'Kardio & Atletik',
-    intensity: 'Tinggi',
-    duration: '15 – 30 menit',
-    caloriesPer30Min: '320 – 420 kkal',
-    activityId: 'skipping',
-  },
-  {
-    id: 'zumba',
-    name: 'Senam Aerobik & Zumba',
-    category: 'Kardio & Atletik',
-    intensity: 'Sedang',
-    duration: '40 – 60 menit',
-    caloriesPer30Min: '200 – 280 kkal',
-    activityId: 'zumba',
-  },
-  {
-    id: 'triatlon',
-    name: 'Triatlon',
-    category: 'Kardio & Atletik',
-    intensity: 'Tinggi',
-    duration: '60 – 120 menit',
-    caloriesPer30Min: '320 – 450 kkal',
-    activityId: 'triatlon',
-  },
-
-  // Kekuatan & Gym
-  {
-    id: 'latihan-beban',
-    name: 'Latihan Beban / Gym',
-    category: 'Kekuatan & Gym',
-    intensity: 'Sedang – Tinggi',
-    duration: '40 – 60 menit',
-    caloriesPer30Min: '180 – 260 kkal',
-    activityId: 'angkat-beban',
-  },
-  {
-    id: 'calisthenics',
-    name: 'Calisthenics',
-    category: 'Kekuatan & Gym',
-    intensity: 'Sedang – Tinggi',
-    duration: '30 – 50 menit',
-    caloriesPer30Min: '220 – 310 kkal',
-    activityId: 'calisthenics',
-  },
-  {
-    id: 'crossfit',
-    name: 'CrossFit & HIIT',
-    category: 'Kekuatan & Gym',
-    intensity: 'Tinggi',
-    duration: '25 – 45 menit',
-    caloriesPer30Min: '280 – 390 kkal',
-    activityId: 'crossfit',
-  },
-  {
-    id: 'senam-artistik',
-    name: 'Senam Artistik (Gymnastics)',
-    category: 'Kekuatan & Gym',
-    intensity: 'Sedang – Tinggi',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '180 – 250 kkal',
-    activityId: 'gymnastics',
-  },
-
-  // Olahraga Tim
-  {
-    id: 'futsal-sepakbola',
-    name: 'Futsal & Sepak Bola',
-    category: 'Olahraga Tim',
-    intensity: 'Tinggi',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '260 – 360 kkal',
-    activityId: 'futsal',
-  },
-  {
-    id: 'basket',
-    name: 'Bola Basket',
-    category: 'Olahraga Tim',
-    intensity: 'Sedang – Tinggi',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '240 – 330 kkal',
-    activityId: 'basket',
-  },
-  {
-    id: 'voli',
-    name: 'Bola Voli',
-    category: 'Olahraga Tim',
-    intensity: 'Sedang',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '160 – 230 kkal',
-    activityId: 'voli',
-  },
-  {
-    id: 'rugby-hoki',
-    name: 'Rugby & Hoki Lapangan',
-    category: 'Olahraga Tim',
-    intensity: 'Tinggi',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '270 – 360 kkal',
-    activityId: 'rugby',
-  },
-
-  // Raket
-  {
-    id: 'bulu-tangkis',
-    name: 'Bulu Tangkis (Badminton)',
-    category: 'Raket',
-    intensity: 'Sedang – Tinggi',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '220 – 310 kkal',
-    activityId: 'bulu-tangkis',
-  },
-  {
-    id: 'tenis',
-    name: 'Tenis Lapangan',
-    category: 'Raket',
-    intensity: 'Sedang – Tinggi',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '230 – 320 kkal',
-    activityId: 'tenis',
-  },
-  {
-    id: 'padel-squash',
-    name: 'Padel & Squash',
-    category: 'Raket',
-    intensity: 'Tinggi',
-    duration: '40 – 60 menit',
-    caloriesPer30Min: '260 – 360 kkal',
-    activityId: 'padel',
-  },
-  {
-    id: 'tenis-meja',
-    name: 'Tenis Meja (Pingpong)',
-    category: 'Raket',
-    intensity: 'Ringan – Sedang',
-    duration: '30 – 60 menit',
-    caloriesPer30Min: '120 – 180 kkal',
-    activityId: 'tenis-meja',
-  },
-
-  // Bela Diri
-  {
-    id: 'tinju-muaythai',
-    name: 'Tinju & Muay Thai',
-    category: 'Bela Diri',
-    intensity: 'Tinggi',
-    duration: '30 – 60 menit',
-    caloriesPer30Min: '290 – 400 kkal',
-    activityId: 'muay-thai',
-  },
-  {
-    id: 'pencak-silat-karate',
-    name: 'Pencak Silat, Karate & Taekwondo',
-    category: 'Bela Diri',
-    intensity: 'Sedang – Tinggi',
-    duration: '45 – 60 menit',
-    caloriesPer30Min: '250 – 350 kkal',
-    activityId: 'taekwondo',
-  },
-  {
-    id: 'anggar-judo',
-    name: 'Anggar (Fencing) & Judo',
-    category: 'Bela Diri',
-    intensity: 'Sedang – Tinggi',
-    duration: '40 – 60 menit',
-    caloriesPer30Min: '210 – 320 kkal',
-    activityId: 'judo',
-  },
-
-  // Air & Outdoor
-  {
-    id: 'renang',
-    name: 'Renang (Swimming)',
-    category: 'Air & Outdoor',
-    intensity: 'Sedang – Tinggi',
-    duration: '30 – 45 menit',
-    caloriesPer30Min: '250 – 360 kkal',
-    activityId: 'renang',
-  },
-  {
-    id: 'bersepeda',
-    name: 'Bersepeda (Cycling / MTB)',
-    category: 'Air & Outdoor',
-    intensity: 'Sedang – Tinggi',
-    duration: '30 – 60 menit',
-    caloriesPer30Min: '210 – 350 kkal',
-    activityId: 'bersepeda',
-  },
-  {
-    id: 'dayung-kayak',
-    name: 'Dayung (Rowing) & Kayak',
-    category: 'Air & Outdoor',
-    intensity: 'Sedang – Tinggi',
-    duration: '30 – 50 menit',
-    caloriesPer30Min: '210 – 310 kkal',
-    activityId: 'dayung',
-  },
-  {
-    id: 'panjat-tebing',
-    name: 'Panjat Tebing & Hiking',
-    category: 'Air & Outdoor',
-    intensity: 'Sedang – Tinggi',
-    duration: '45 – 90 menit',
-    caloriesPer30Min: '220 – 310 kkal',
-    activityId: 'panjat tebing',
-  },
-
-  // Fleksibilitas & Presisi
-  {
-    id: 'yoga-pilates',
-    name: 'Yoga & Pilates',
-    category: 'Fleksibilitas',
-    intensity: 'Ringan – Sedang',
-    duration: '30 – 45 menit',
-    caloriesPer30Min: '100 – 150 kkal',
-    activityId: 'yoga',
-  },
-  {
-    id: 'panahan-golf',
-    name: 'Panahan & Golf',
-    category: 'Fleksibilitas',
-    intensity: 'Ringan',
-    duration: '45 – 90 menit',
-    caloriesPer30Min: '115 – 165 kkal',
-    activityId: 'panahan',
-  },
-]
-
-export const DEFAULT_EQUIPMENT = [
-  {
-    id: 'dumbbell',
-    name: 'Dumbbell Adjustable',
-    category: 'Kekuatan',
-    imageFile: 'dumbbell.jpg',
-    level: 'Pemula – Mahir',
-    muscles: 'Lengan, bahu, dada, punggung',
-    description:
-      'Beban fleksibel yang bobotnya dapat disesuaikan dalam satu pasang alat, ideal untuk latihan kekuatan di rumah maupun gym.',
-    tip: 'Mulai dengan beban 2–5 kg untuk latihan isolasi dan tingkatkan bertahap saat 12 repetisi terasa ringan.',
-  },
-  {
-    id: 'resistance-band',
-    name: 'Resistance Band',
-    category: 'Fleksibilitas & Core',
-    imageFile: 'resistance-band.jpg',
-    level: 'Semua Level',
-    muscles: 'Bahu, pinggul, glutes, punggung',
-    description:
-      'Karet elastis dengan tingkat tahanan bervariasi untuk pemanasan sendi, aktivasi otot, dan latihan kekuatan tanpa beban berat.',
-    tip: 'Periksa kondisi karet sebelum ditarik dan jaga ketegangan tetap stabil saat fase kembali.',
-  },
-  {
-    id: 'yoga-mat',
-    name: 'Yoga Mat Anti-Slip',
-    category: 'Fleksibilitas & Core',
-    imageFile: 'yoga-mat.jpg',
-    level: 'Semua Level',
-    muscles: 'Core, punggung, sendi lutut & siku',
-    description:
-      'Matras empuk bertekstur anti-selip (ketebalan 6–8 mm) untuk melindungi sendi saat plank, sit-up, yoga, dan peregangan.',
-    tip: 'Lap matras dengan kain lembap setelah latihan agar tetap higienis dan tidak licin.',
-  },
-  {
-    id: 'kettlebell',
-    name: 'Kettlebell Cast Iron',
-    category: 'Kekuatan',
-    imageFile: 'kettlebell.jpg',
-    level: 'Menengah – Mahir',
-    muscles: 'Pinggul, hamstring, punggung bawah, core',
-    description:
-      'Beban berbentuk bola berpegangan untuk gerakan balistik seperti kettlebell swing yang melatih kekuatan sekaligus kardio.',
-    tip: 'Dorongan saat swing berasal dari tenaga pinggul (hip hinge), bukan tarikan lengan.',
-  },
-  {
-    id: 'skipping-rope',
-    name: 'Skipping Rope (Lompat Tali)',
-    category: 'Kardio',
-    imageFile: 'skipping-rope.jpg',
-    level: 'Pemula – Mahir',
-    muscles: 'Betis, paha, bahu, koordinasi',
-    description:
-      'Alat kardio portabel berbiaya hemat yang mampu membakar kalori sangat cepat dan melatih kelincahan kaki.',
-    tip: 'Sesuaikan panjang tali hingga gagangnya sejajar dengan ketiak saat tali diinjak di tengah.',
-  },
-  {
-    id: 'pull-up-bar',
-    name: 'Pull-Up Bar Doorway',
-    category: 'Kekuatan',
-    imageFile: 'pull-up-bar.jpg',
-    level: 'Menengah – Mahir',
-    muscles: 'Punggung atas (lats), bisep, core',
-    description:
-      'Palang latihan tubuh bagian atas yang dapat dipasang pada kusen pintu untuk pull-up, chin-up, dan hanging leg raise.',
-    tip: 'Pastikan kunci pengaman terpasang rapat dan uji dengan menggantung perlahan sebelum repetisi penuh.',
-  },
-  {
-    id: 'gym-ball',
-    name: 'Stability Gym Ball',
-    category: 'Fleksibilitas & Core',
-    imageFile: 'gym-ball.jpg',
-    level: 'Pemula – Menengah',
-    muscles: 'Perut (abs), punggung bawah, keseimbangan',
-    description:
-      'Bola latihan berdiameter 55–65 cm yang memaksa otot stabilisator tubuh bekerja aktif selama gerakan berlangsung.',
-    tip: 'Saat duduk di atas bola, pastikan lutut membentuk sudut sekitar 90 derajat dengan lantai.',
-  },
-  {
-    id: 'foam-roller',
-    name: 'Foam Roller Recovery',
-    category: 'Fleksibilitas & Core',
-    imageFile: 'foam-roller.jpg',
-    level: 'Semua Level',
-    muscles: 'Paha, betis, punggung, otot tegang',
-    description:
-      'Silinder busa padat untuk pijat mandiri (self-myofascial release) guna mengurangi pegal dan mempercepat pemulihan otot.',
-    tip: 'Gulirkan perlahan selama 30–60 detik per area otot dan hindari menekan langsung area tulang sendi.',
-  },
-]
-
-export const DEFAULT_FOODS = [
-  {
-    id: 'dada-ayam-quinoa',
-    name: 'Dada Ayam Panggang & Quinoa',
-    goal: 'Tambah Massa Otot',
-    timing: 'Setelah Latihan (Post-Workout)',
-    imageFile: 'dada-ayam-quinoa.jpg',
-    calories: 460,
-    protein: 42,
-    carbs: 44,
-    fat: 11,
-    description:
-      'Kombinasi protein tanpa lemak berkualitas tinggi dan karbohidrat kompleks yang membantu pemulihan serat otot secara optimal.',
-    tip: 'Tambahkan perasan lemon dan sayuran hijau panggang agar penyerapan zat besi lebih baik.',
-  },
-  {
-    id: 'oatmeal-pisang',
-    name: 'Oatmeal Pisang & Kacang Almond',
-    goal: 'Sebelum Latihan',
-    timing: '60 – 90 Menit Sebelum Latihan',
-    imageFile: 'oatmeal-pisang.jpg',
-    calories: 365,
-    protein: 13,
-    carbs: 54,
-    fat: 11,
-    description:
-      'Sumber energi lepas lambat yang menjaga kadar gula darah tetap stabil selama sesi kardio atau latihan beban intens.',
-    tip: 'Seduh dengan air hangat atau susu rendah lemak agar ringan di lambung sebelum bergerak.',
-  },
-  {
-    id: 'telur-alpukat',
-    name: 'Telur Rebus & Roti Gandum Alpukat',
-    goal: 'Bakar Lemak',
-    timing: 'Sarapan / Makan Siang',
-    imageFile: 'telur-alpukat.jpg',
-    calories: 380,
-    protein: 21,
-    carbs: 28,
-    fat: 20,
-    description:
-      'Lemak tak jenuh tunggal dari alpukat berpadu dengan protein lengkap telur untuk rasa kenyang lebih lama saat defisit kalori.',
-    tip: 'Gunakan 2 butir telur utuh dan 1 lembar roti gandum utuh tanpa mentega tambahan.',
-  },
-  {
-    id: 'salmon-brokoli',
-    name: 'Salmon Panggang & Brokoli Kukus',
-    goal: 'Setelah Latihan',
-    timing: 'Makan Malam Pemulihan',
-    imageFile: 'salmon-brokoli.jpg',
-    calories: 440,
-    protein: 36,
-    carbs: 18,
-    fat: 24,
-    description:
-      'Kaya asam lemak omega-3 yang membantu meredakan peradangan otot setelah latihan berat sekaligus menjaga kesehatan jantung.',
-    tip: 'Panggang dengan sedikit minyak zaitun selama 12–15 menit agar tekstur tetap lembut.',
-  },
-  {
-    id: 'smoothie-berry',
-    name: 'Smoothie Protein Pisang & Berry',
-    goal: 'Setelah Latihan',
-    timing: '30 Menit Setelah Latihan',
-    imageFile: 'smoothie-berry.jpg',
-    calories: 295,
-    protein: 28,
-    carbs: 38,
-    fat: 4,
-    description:
-      'Minuman segar tinggi antioksidan dan protein cepat serap untuk mengisi ulang glikogen otot dan mengurangi stres oksidatif.',
-    tip: 'Pakai pisang beku dan Greek yogurt atau whey protein tanpa gula tambahan.',
-  },
-  {
-    id: 'nasi-merah-tempe',
-    name: 'Nasi Merah, Tempe Panggang & Tumis Bayam',
-    goal: 'Bakar Lemak',
-    timing: 'Makan Siang Harian',
-    imageFile: 'nasi-merah-tempe.jpg',
-    calories: 410,
-    protein: 24,
-    carbs: 52,
-    fat: 12,
-    description:
-      'Menu lokal ekonomis tinggi serat, protein nabati fermentasi, dan zat besi untuk menjaga stamina aktivitas seharian.',
-    tip: 'Panggang atau kukus tempe alih-alih menggoreng dengan banyak minyak.',
-  },
-  {
-    id: 'greek-yogurt',
-    name: 'Greek Yogurt, Granola & Chia Seed',
-    goal: 'Sebelum Latihan',
-    timing: 'Camilan Sore / Pra-Latihan',
-    imageFile: 'greek-yogurt.jpg',
-    calories: 260,
-    protein: 19,
-    carbs: 26,
-    fat: 8,
-    description:
-      'Camilan ringan kaya probiotik, kalsium, dan serat larut untuk mendukung pencernaan serta energi latihan sore.',
-    tip: 'Pilih Greek yogurt plain tanpa pemanis lalu beri madu secukupnya.',
-  },
-  {
-    id: 'ubi-rebus-tuna',
-    name: 'Ubi Rebus & Salad Tuna',
-    goal: 'Tambah Massa Otot',
-    timing: 'Setelah Latihan / Makan Siang',
-    imageFile: 'ubi-rebus-tuna.jpg',
-    calories: 390,
-    protein: 32,
-    carbs: 48,
-    fat: 7,
-    description:
-      'Karbohidrat alami tinggi beta-karoten dipadukan dengan tuna rendah lemak untuk pengisian energi otot tanpa lemak berlebih.',
-    tip: 'Campurkan tuna kaleng dalam air (in water) dengan perasan jeruk nipis dan irisan timun.',
-  },
-]
+// Catatan arsitektur:
+// Seluruh data utama web (workouts, equipment, nutrition_foods, users) sekarang diambil
+// langsung dari database MySQL (db_sport_wellness) melalui server Express.
+// File ini hanya menyimpan kamus nilai MET & pengali intensitas untuk Kalkulator Bakar Kalori
+// agar user dapat mengetik jenis olahraga secara bebas dan kalorinya tetap terhitung otomatis.
 
 export const SPORT_MET_KEYWORDS = [
   // Frasa spesifik (dicek lebih dulu agar tidak tertukar dengan kata tunggal)
@@ -664,10 +187,44 @@ export const SPORT_MET_KEYWORDS = [
   { keyword: 'peregangan', label: 'Peregangan', met: 2.8 },
 ]
 
-export function resolveSportMet(inputText = '') {
+function normalizeSportName(name = '') {
+  return String(name)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+export const CALORIE_REFERENCE_WEIGHT_KG = 65
+
+// Mencocokkan olahraga dari database sebelum memakai estimasi kata kunci lokal.
+export function resolveSportMet(inputText = '', workoutList = []) {
   const normalized = inputText.trim().toLowerCase()
   if (!normalized) {
     return { matchedLabel: 'Olahraga Umum', met: 6.0, isRecognized: false }
+  }
+
+  const normalizedQuery = normalizeSportName(inputText)
+  const databaseMatches = workoutList.filter((workout) => {
+    const name = normalizeSportName(workout.name)
+    return name && (name.includes(normalizedQuery) || normalizedQuery.includes(name))
+  })
+  const databaseWorkout =
+    databaseMatches.find((workout) => normalizeSportName(workout.name) === normalizedQuery) ||
+    (databaseMatches.length === 1 ? databaseMatches[0] : null)
+
+  if (databaseWorkout) {
+    const durationMin = Number(databaseWorkout.durationMin)
+    const calories = Number(databaseWorkout.calories)
+    if (durationMin > 0 && calories > 0) {
+      const met = calories / (CALORIE_REFERENCE_WEIGHT_KG * (durationMin / 60))
+      return {
+        matchedLabel: databaseWorkout.name,
+        met: Number(met.toFixed(1)),
+        isRecognized: true,
+      }
+    }
   }
 
   const found = SPORT_MET_KEYWORDS.find((entry) => normalized.includes(entry.keyword))

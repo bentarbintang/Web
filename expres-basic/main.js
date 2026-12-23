@@ -1,36 +1,65 @@
-const express = require("express")
-const mysql = require("mysql")
-const app = express()
+const express = require("express");
+const mysql = require("mysql");
 const cors = require("cors");
 
+const app = express();
 app.use(cors());
-
-const database = mysql.createConnection({ //? connection ke database 
+app.use(express.json());
+// Konfigurasi koneksi ke database MySQL db_sport_wellness
+const database = mysql.createConnection({
     host: "localhost",
     user: "root",
     password: "",
-    database: "db_sport_wellness"
-})
+    database: "db_sport_wellness",
+});
 
-database.connect((err) => { //? ngecek connection database 
-    if (err) throw err;
+database.connect((err) => {
+    if (err) {
+        console.error("Database connection failed:", err.message);
+        return;
+    }
     console.log("Database Connected");
 });
 
-//? ambil semua data user
-app.get("/api/v1/users", (req, res) => { //? method http get mengambil data pada alamat users, jika client yang mengakses halaman fungsi di dalamnya akan berjalan
-    console.log("GET API USERS di REQUEST");
-    database.query("SELECT * FROM users", (err, rows) => {
-        if (err) throw err; //? jika error maka akan menghentikan program
-        res.json({
-            success: true, //? ngasih informasi apakah dia berhasil atau tidak mengambil datanya
-            massage: "getting users data", //? kasih massage ketika berhasil
-            data: rows, //? kasih data user
+// Helper untuk menjalankan query SELECT dan mengirim respons JSON yang seragam
+function sendQueryResult(res, sql, message) {
+    database.query(sql, (err, rows) => {
+        if (err) {
+            return res.status(500).json({
+                success: false,
+                message: err.message,
+                data: [],
+            });
+        }
+        return res.json({
+            success: true,
+            message,
+            data: rows,
         });
     });
+}
+
+//? Ambil semua data user
+app.get("/api/v1/users", (req, res) => {
+    sendQueryResult(res, "SELECT * FROM users ORDER BY id ASC", "getting users data");
 });
 
-//? jalanin server di port 3001
+//? Ambil semua data alat olahraga dari tabel equipment
+app.get("/api/v1/equipment", (req, res) => {
+    sendQueryResult(res, "SELECT * FROM equipment ORDER BY id ASC", "getting equipment data");
+});
+
+//? Ambil semua data rekomendasi makanan dari tabel nutrition_foods
+app.get("/api/v1/foods", (req, res) => {
+    sendQueryResult(res, "SELECT * FROM nutrition_foods ORDER BY id ASC", "getting foods data");
+});
+
+//? Ambil semua data program latihan dari tabel workouts
+app.get("/api/v1/workouts", (req, res) => {
+    sendQueryResult(res, "SELECT * FROM workouts ORDER BY id ASC", "getting workouts data");
+});
+
+//? Jalankan server di port 3001
 app.listen(3001, () => {
     console.log("Server is running on port 3001");
 });
